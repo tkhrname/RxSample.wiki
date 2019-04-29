@@ -8,6 +8,7 @@ button
   .subscribe(onNext: { /* 処理 */ }) // Disposable
   .disposed(by: disposeBag) // Void
 ```
+
 1. ストリームを購読(subscribe)
 2. ストリームにイベントが流れてきた時にどうするかを定義
 3. クラスが破棄されると同時に購読を破棄させるように設定
