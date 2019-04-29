@@ -21,9 +21,11 @@ Behavior: (バッファ)subscribe時に一つ過去のイベントを受け取�
 |BehaviorRelay|onNext|持つ|
 
 #### 使い分け
-Subject: 「通信処理やDB処理など」エラーが発生した時にその内容によって処理を分岐させたい場合
-Relay: UIに値をバインドする
+- Subject: 「通信処理やDB処理など」エラーが発生した時にその内容によって処理を分岐させたい場合
+- Relay: UIに値をバインドする
+
 ＊ UIにBindしているObservable(イベント発生元)でonErrorやonCompleteが発生すると購読(Subscribe)が止まってしまって、その先のタップイベントや入力イベントを拾えなくなってしまうのでonNextだけが流れることが保証されているRelayを使う
+
 ＊ SubjectやRelayはpublicで定義してしまうとクラス外からもイベントを発生させることができてしまうためSubject/Relayはprivateで定義してObservableを外部公開にする。
 
 
