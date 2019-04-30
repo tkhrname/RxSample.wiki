@@ -28,6 +28,9 @@ Behavior: (バッファ)subscribe時に一つ過去のイベントを受け取�
 
 ＊ SubjectやRelayはpublicで定義してしまうとクラス外からもイベントを発生させることができてしまうためSubject/Relayはprivateで定義してObservableを外部公開にする。
 
+### Bind
+Observable/Observerに対してbindメソッドを使うと、指定したものにイベントストリームを接続できる。
+RxSwiftのbindは単方向データバインディング
 
 
 
