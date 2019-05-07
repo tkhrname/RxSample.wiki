@@ -11,7 +11,9 @@
 
 ### Subject / Relay
 Observable: イベントを検知
+
 Subject/Relay: イベント検知 & イベントを発生させる
+
 Behavior: (バッファ)subscribe時に一つ過去のイベントを受け取ることができる。
 
 ||流せるイベント|バッファ|
