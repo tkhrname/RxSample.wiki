@@ -5,7 +5,7 @@
 |Dispose|(処分する)購読破棄|
 |Disposable|(使い捨て)|
 |Subject/Relay|(件名/リレー)イベントの検知に加えて、イベントの発生もできるクラス|
-|bind|指定したものにイベントストリームを接続|
+|bind|指定したものにイベントストリームを接続(subscribeして値をセットすることとほぼ同じ)|
 |Operator|Observableに対してイベントの値の加工を施して、新たにObservableを生成する仕組み|
 
 
