@@ -32,4 +32,6 @@ RxSwiftを用いてMVVMデザインパターンを使う
 PresenterはViewに対して手続き的な更新処理を書くためViewの参照を保持する
 ViewModelはViewとViewModelはデータバインディングによって状態を関連づけるためViewModelはViewの参照を保持しない
 
-
+###RxSwiftとMVVM
+- RxSwiftを使うことによって柔軟で多彩な表現を簡単に表現できる
+- Viewの更新をViewModelとのデータバインディングで実現することで両者の疎結合が実現し可読性の向上とテスト容易性の向上に繋がる。
