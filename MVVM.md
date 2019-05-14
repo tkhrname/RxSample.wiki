@@ -16,6 +16,7 @@ RxSwiftを用いてMVVMデザインパターンを使う
 
 
 ### MVVMの目的
+- 「UIの実装とロジックの実装の作業分担」「責務の分離によって変更箇所を小さくする」
 - 「UIの実装」と「ロジックの実装」を別々の開発者で作業分担できるようにすること
 - 責務の分離によって変更箇所を小さくすること
 - FRPと相性が良い(宣言的にロジックを表現できるため)
@@ -35,3 +36,34 @@ ViewModelはViewとViewModelはデータバインディングによって状態�
 ### RxSwiftとMVVM
 - RxSwiftを使うことによって柔軟で多彩な表現を簡単に表現できる
 - Viewの更新をViewModelとのデータバインディングで実現することで両者の疎結合が実現し可読性の向上とテスト容易性の向上に繋がる。
+
+#### 入出力変数をプロトコルで管理する
+アプリの画面表示には「タップなどの動作を含めた入力」と「画面への表示としての出力」が伴う。
+ViewModel内で定義する入出力の変数は一見したところでは入力のための変数なのか出力のための変数なのか区別がつかない。
+入出力の変数を区別するために入出力の変数をプロトコルで分けて定義する方法がある。
+
+```
+// {get}はプロトコルを実装するクラスの初期化処理でデータバインドを行い、クラスの外からの参照を読み込みのみで行うという意味
+protocol ViewModelInputs {
+    var searchWord: Variable<String?> { get }
+}
+
+protocol ViewModelOutputs {
+    var items: Observable<[ResultWiki]> { get }
+}
+```
+
+#### 入出力のプロトコル自体にプロパティでアクセスできるプロトコルを定義
+
+```
+protocol ViewModelType {
+  var inputs: ViewModelInputs { get }
+  var outputs: ViewModelOutputs { get }
+}
+```
+
+
+
+
+
+
